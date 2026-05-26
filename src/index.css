@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* Scroll chalega par scrollbar dikhega nahi */
+html,
+body,
+.hide-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.hide-scroll::-webkit-scrollbar {
+  display: none;
+}
