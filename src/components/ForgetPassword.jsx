@@ -1,4 +1,5 @@
 import React from "react";
+import { NavLink, Link } from "react-router-dom";
 import bikeImg from "../assets/bike.jpg";
 import pravzoLogo from "../assets/pravzoLogo.jpg";
 
@@ -186,7 +187,7 @@ const ForgetPassword = () => {
               {/* BACK */}
               <button className="flex items-center gap-2 text-white text-[16px] mb-8">
                 <ArrowLeft size={18} />
-                Back to Login
+                <NavLink to="/login">Back to Login</NavLink>
               </button>
 
               {/* ICON */}
@@ -274,7 +275,7 @@ const ForgetPassword = () => {
                   <p className=" text-[16px] mt-5">
                     Remember your password?{" "}
                     <span className="text-green-500 cursor-pointer">
-                      Login
+                    <NavLink to="/login">Login</NavLink>
                     </span>
                   </p>
 

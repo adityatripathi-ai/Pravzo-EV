@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { NavLink, Link } from "react-router-dom";
 import bikeImg from "../assets/bike.jpg";
 import pravzoLogo from "../assets/pravzoLogo.jpg";
 
@@ -378,14 +379,14 @@ const Signup= () => {
 
                 {/* BUTTON */}
                 <button className="w-full h-[52px] rounded-xl bg-green-500 hover:bg-green-400 transition-all duration-300 text-black font-semibold text-[17px]">
-                  Verify →
+                  <NavLink to="/dashboard">Verify</NavLink>               
                 </button>
 
                 {/* LOGIN */}
                 <p className="text-center  text-[16px] mt-4">
                   Already have an account?{" "}
                   <span className="text-green-500 cursor-pointer">
-                    Login
+              <NavLink to="/login">Login</NavLink>
                   </span>
                 </p>
               </div>

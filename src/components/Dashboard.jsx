@@ -1,10 +1,10 @@
 import { useState } from "react";
 import heroImg from "../assets/BikeImg2.png";
+import Sidebar from "./Sidebar";
 import bikeImg1 from "../assets/bike.jpg";
 import bikeImg2 from "../assets/BikeImg2.png";
 import logo from "../assets/pravzoLogo.jpg";
-import {
-  Home,
+import {Home,
   Calendar,
   FileText,
   FileSignature,
@@ -93,7 +93,7 @@ const Dashboard = () => {
         <button onClick={() => setOpen(false)} className="mb-4">
           <X />
         </button>
-        <Sidebar />
+        <Sidebar onClose={() => setOpen(false)} />
       </div>
 
       {open && (
@@ -122,10 +122,10 @@ const Dashboard = () => {
               <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
-              <h2 className="font-bold text-base sm:text-lg md:text-xl leading-snug">
+              <h2 className="font-bold text-[16px] text-white leading-snug">
                 Hello, Rider! 👋
               </h2>
-              <p className="text-[18px] sm:text-sm line-clamp-2 sm:line-clamp-1">
+              <p className="text-[16px] text-white line-clamp-2 sm:line-clamp-1">
                 Ready to ride and earn today?
               </p>
             </div>
@@ -139,17 +139,17 @@ const Dashboard = () => {
               <Bell className="text-green-500 w-4 h-4 sm:w-5 sm:h-5" />
               <span className="absolute top-1 right-1 w-2 h-2 bg-green-500 rounded-full" />
             </button>
-            <button className="flex items-center gap-1.5 sm:gap-2 bg-[#111] px-2 sm:px-3 py-1.5 sm:py-2 rounded-full text-sm">
+            <button className="flex items-center gap-1.5 sm:gap-2 bg-[#111] px-2 sm:px-3 py-1.5 sm:py-2 rounded-full text-[16px] text-white">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-green-500/20 flex items-center justify-center shrink-0">
                 <User className="w-4 h-4 text-green-500" />
               </div>
-              <span className="hidden xs:inline sm:inline font-medium text-[18px] sm:text-sm">
+              <span className="hidden xs:inline sm:inline font-medium text-[16px] text-white">
                 Rider
               </span>
-              <span className="hidden lg:inline text-green-500 text-[18px]">
+              <span className="hidden lg:inline text-green-500 text-[16px]">
                 View Profile
               </span>
-              <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-400 hidden sm:block" />
+              <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white hidden sm:block" />
             </button>
           </div>
         </div>
@@ -170,11 +170,11 @@ const Dashboard = () => {
           {/* Content */}
           <div className="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-4 sm:gap-6 lg:gap-8 z-10 lg:order-1 lg:max-w-[52%] lg:justify-between">
             <div>
-              <p className="text-green-500 text-[18px] sm:text-sm font-semibold tracking-wide">
+              <p className="text-green-500 text-[16px] font-semibold tracking-wide">
                 Go Electric. Go Further.
               </p>
               <div>
-              <h1 className="text-2xl text-[18px]   lg:text-[2.75rem] font-bold mt-1.5 ">
+              <h1 className="text-2xl text-[16px]   lg:text-[2.75rem] font-bold mt-1.5 ">
                 Move Smarter.{" "}
               </h1>
                </div>
@@ -182,7 +182,7 @@ const Dashboard = () => {
                <div>
                 <h1 className="text-green-500 text-2xl min-[400px]:text-[1.65rem] sm:text-3xl md:text-4xl lg:text-[2.75rem] font-bold mt-1.5 sm:mt-2 leading-[1.15]">Earn Better.</h1>
                 </div>
-              <p className="mt-2 sm:mt-3 text-[18px] sm:text-sm md:text-base max-w-md">
+              <p className="mt-2 sm:mt-3 text-[16px] text-white max-w-md">
                 Rent electric scooters and grow your earnings with Pravazo.
               </p>
             </div>
@@ -194,7 +194,7 @@ const Dashboard = () => {
                   Search Location
                 </p>
                 <input
-                  className="bg-transparent outline-none w-full text-[18px]"
+                  className="bg-transparent outline-none w-full text-[16px] text-white placeholder:text-white"
                   placeholder="Enter location : Lucknow"
                 />
               </div>
@@ -211,7 +211,7 @@ const Dashboard = () => {
 
         {/* Vehicle Cards */}
         <div className="flex justify-between items-center mt-6 sm:mt-8 mb-3 sm:mb-4 gap-2">
-          <h2 className="font-bold text-base text-[18px] md:text-xl leading-tight pr-2">
+          <h2 className="font-bold text-[16px] text-white leading-tight pr-2">
             Available Vehicles Near You
           </h2>
           <button className="text-green-500  flex items-center  gap-1 shrink-0 whitespace-nowrap">
@@ -219,15 +219,15 @@ const Dashboard = () => {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 text-[18px] xl:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 text-[16px] xl:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
           {bikes.map((bike, index) => (
             <div
               key={index}
-              className="bg-[#0f0f0f] text-[18px] rounded-xl sm:rounded-2xl p-3.5 sm:p-4 border border-[#1f1f1f] hover:border-green-500/30 transition-colors"
+              className="bg-[#0f0f0f] text-[16px] rounded-xl sm:rounded-2xl p-3.5 sm:p-4 border border-[#1f1f1f] hover:border-green-500/30 transition-colors"
             >
-              <div className="flex justify-between items-start text-[18px] mb-3">
+              <div className="flex justify-between items-start text-[16px] mb-3">
                 <span
-                  className={`text-[18px] font-medium px-2 py-1 rounded-lg ${bike.badgeColor}`}
+                  className={`text-[16px] font-medium px-2 py-1 rounded-lg ${bike.badgeColor}`}
                 >
                   {bike.badge}
                 </span>
@@ -248,30 +248,30 @@ const Dashboard = () => {
               <img
                 src={bike.image}
                 alt={bike.name}
-                className={`h-[120px] min-[480px]:h-[130px] sm:h-[150px] text-[18px] rounded-lg sm:rounded-xl w-full object-cover ${bike.imagePosition ?? "object-center"}`}
+                className={`h-[120px] min-[480px]:h-[130px] sm:h-[150px] text-[16px] rounded-lg sm:rounded-xl w-full object-cover ${bike.imagePosition ?? "object-center"}`}
               />
 
-              <h3 className="mt-4 text-[18px] font-bold">{bike.name}</h3>
+              <h3 className="mt-4 text-[16px] font-bold">{bike.name}</h3>
 
-              <div className="flex gap-4 mt-2 text-[18px]">
+              <div className="flex gap-4 mt-2 text-[16px]">
                 <span className="flex items-center gap-1">
-                  <Gauge className="w-3.5 h-3.5 text-[18px] text-green-500" />
+                  <Gauge className="w-3.5 h-3.5 text-[16px] text-green-500" />
                   {bike.range}
                 </span>
-                <span className="flex text-[18px] items-center gap-1">
+                <span className="flex text-[16px] items-center gap-1">
                   <Zap className="w-3.5 h-3.5 text-green-500" />
                   {bike.speed}
                 </span>
               </div>
 
-              <div className="flex justify-between items-center text-[18px] mt-4">
+              <div className="flex justify-between items-center text-[16px] mt-4">
                 <h3 className="font-bold text-green-500">{bike.price}</h3>
                 <span className=" text-green-400 bg-green-500/10 px-2 py-1 rounded-full">
                   Available
                 </span>
               </div>
 
-              <button className="w-full bg-green-500 hover:bg-green-400 text-[18px] rounded-xl py-2.5 mt-4 text-black font-bold text-sm transition-colors">
+              <button className="w-full bg-green-500 hover:bg-green-400 text-[16px] rounded-xl py-2.5 mt-4 text-black font-bold transition-colors">
                 Book Now
               </button>
             </div>
@@ -279,14 +279,14 @@ const Dashboard = () => {
         </div>
 
         {/* Footer */}
-        <div className="bg-[#0B0F14] text-white rounded-2xl sm:rounded-3xl border text-[18px] border-gray-800 p-4 sm:p-6 md:p-8 mt-6 sm:mt-10">
+        <div className="bg-[#0B0F14] text-white rounded-2xl sm:rounded-3xl border text-[16px] border-gray-800 p-4 sm:p-6 md:p-8 mt-6 sm:mt-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8 lg:gap-10">
             <div>
               <div className="flex items-center gap-2">
                 <img src={logo} alt="pravazo" className="w-10 h-10 rounded-full object-cover" />
-                <h1 className="text-2xl text-[18px] font-bold">pravazo</h1>
+                <h1 className="text-2xl text-[16px] font-bold">pravazo</h1>
               </div>
-              <p className=" mt-4 text-[18px] leading-7">
+              <p className=" mt-4 text-[16px] leading-7">
                 India&apos;s trusted platform for electric scooter rentals. Move
                 smarter, save more and build a sustainable future.
               </p>
@@ -295,7 +295,7 @@ const Dashboard = () => {
                   (icon) => (
                     <div
                       key={icon}
-                      className="w-10 h-10 text-[18px] rounded-xl bg-[#141A22] flex justify-center items-center cursor-pointer hover:bg-green-500 duration-300"
+                      className="w-10 h-10 text-[16px] rounded-xl bg-[#141A22] flex justify-center items-center cursor-pointer hover:bg-green-500 duration-300"
                     >
                       <i className={icon}></i>
                     </div>
@@ -304,9 +304,9 @@ const Dashboard = () => {
               </div>
             </div>
 
-            <div className="lg:border-l text-[18px] border-gray-800 lg:pl-8">
-              <h2 className="font-semibold text-lg mb-4">Company</h2>
-              <ul className="space-y-2.5 text-[18px]">
+            <div className="lg:border-l text-[16px] border-gray-800 lg:pl-8">
+              <h2 className="font-semibold text-[16px] text-white mb-4">Company</h2>
+              <ul className="space-y-2.5 text-[16px]">
                 {["About Us", "Careers", "Blog", "Press", "Contact Us"].map((item) => (
                   <li key={item} className="hover:text-white cursor-pointer">
                     {item}
@@ -316,8 +316,8 @@ const Dashboard = () => {
             </div>
 
             <div className="lg:border-l border-gray-800 lg:pl-8">
-              <h2 className="font-semibold text-lg mb-4">Rider</h2>
-              <ul className="space-y-2.5  text-[18px]">
+              <h2 className="font-semibold text-[16px] text-white mb-4">Rider</h2>
+              <ul className="space-y-2.5  text-[16px]">
                 {[
                   "How it Works",
                   "Safety Tips",
@@ -332,9 +332,9 @@ const Dashboard = () => {
               </ul>
             </div>
 
-            <div className="lg:border-l text-[18px] border-gray-800 lg:pl-8">
-              <h2 className="font-semibold text-lg mb-4">Support</h2>
-              <ul className="space-y-2.5 text-[18px]">
+            <div className="lg:border-l text-[16px] border-gray-800 lg:pl-8">
+              <h2 className="font-semibold text-[16px] text-white mb-4">Support</h2>
+              <ul className="space-y-2.5 text-[16px]">
                 {[
                   "Help Center",
                   "Support Tickets",
@@ -350,21 +350,21 @@ const Dashboard = () => {
             </div>
 
             <div className="lg:border-l border-gray-800 lg:pl-8 sm:col-span-2 lg:col-span-1">
-              <h2 className="font-semibold text-lg mb-4">Stay Updated</h2>
-              <p className="text-[18px] mb-4">
+              <h2 className="font-semibold text-[16px] text-white mb-4">Stay Updated</h2>
+              <p className="text-[16px] mb-4">
                 Subscribe to get the latest updates, offers and news.
               </p>
-              <div className="flex bg-[#141A22] rounded-xl text-[18px] overflow-hidden border border-gray-700">
+              <div className="flex bg-[#141A22] rounded-xl text-[16px] overflow-hidden border border-gray-700">
                 <input
                   type="email"
                   placeholder="Enter your email"
-                  className="bg-transparent text-[18px] color-white w-full px-4 py-3 outline-none text-sm min-w-0"
+                  className="bg-transparent text-[16px] text-white placeholder:text-white w-full px-4 py-3 outline-none min-w-0"
                 />
                 <button className="bg-green-500 hover:bg-green-400 px-4 shrink-0">
                   <Send className="w-4 h-4 text-black" />
                 </button>
               </div>
-              <p className="text-[18px] mt-3 flex items-center gap-1.5">
+              <p className="text-[16px] mt-3 flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-green-500 shrink-0" />
                 We respect your privacy
               </p>
@@ -375,111 +375,31 @@ const Dashboard = () => {
 
       {/* Mobile Bottom Nav */}
       <nav
-        className="fixed md:hidden bottom-0 left-0 right-0 w-full text-[18px] bg-[#0a0a0a]/95 backdrop-blur-md px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] flex justify-around border-t border-[#222] z-30"
+        className="fixed md:hidden bottom-0 left-0 right-0 w-full text-[16px] bg-[#0a0a0a]/95 backdrop-blur-md px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] flex justify-around border-t border-[#222] z-30"
         aria-label="Mobile navigation"
       >
-        <button type="button" className="flex flex-col text-[18px] items-center gap-0.5 min-w-[4rem] py-1">
+        <button type="button" className="flex flex-col text-[16px] items-center gap-0.5 min-w-[4rem] py-1">
           <Home className="w-5 h-5" />
-          <span className="text-[10px] font-medium">Home</span>
+          <span className="text-[16px] font-medium">Home</span>
         </button>
-        <button type="button" className="flex flex-col items-center gap-0.5 min-w-[4rem] py-1 text-[18px]">
+        <button type="button" className="flex flex-col items-center gap-0.5 min-w-[4rem] py-1 text-[16px]">
           <Calendar className="w-5 h-5" />
-          <span className="text-[10px]">Bookings</span>
+          <span className="text-[16px]">Bookings</span>
         </button>
-        <button type="button" className="flex flex-col items-center gap-0.5 min-w-[4rem] py-1 text-[18px]">
+        <button type="button" className="flex flex-col items-center gap-0.5 min-w-[4rem] py-1 text-[16px]">
           <BatteryCharging className="w-5 h-5" />
-          <span className="text-[10px]">Charging</span>
+          <span className="text-[16px]">Charging</span>
         </button>
-        <button type="button" className="flex flex-col items-center gap-0.5 min-w-[4rem] py-1 text-[18px]">
+        <button type="button" className="flex flex-col items-center gap-0.5 min-w-[4rem] py-1 text-[16px]">
           <User className="w-5 h-5" />
-          <span className="text-[10px]">Profile</span>
+          <span className="text-[16px]">Profile</span>
         </button>
       </nav>
     </div>
   );
 }
 
-function Sidebar() {
-  const mainMenu = [
-    { icon: <Home size={18} />, name: "Home", active: true },
-    { icon: <Calendar size={18} />, name: "Bookings" },
-    { icon: <FileText size={18} />, name: "Vehicle Documents" },
-    { icon: <FileSignature size={18} />, name: "Rental Agreement" },
-    { icon: <Bell size={18} />, name: "Notifications", dot: true },
-     { icon: <ShieldAlert size={18} />, name: "SOS Alert" },
-    { icon: <Wrench size={18} />, name: "Breakdown Report" },
-    { icon: <BatteryCharging size={18} />, name: "Charging Stations" },
-    { icon: <Pill size={18} />, name: "Apollo Pharmacy" },
-    { icon: <Phone size={18} />, name: "Emergency Support" },
-      { icon: <CreditCard size={18} />, name: "Payment History" },
-    { icon: <User size={18} />, name: "Profile" },
-    { icon: <Settings size={18} />, name: "Settings" },
-  ];
-
-
-
-  const MenuItem = ({ item }) => (
-    <div
-      className={`flex gap-3 items-center py-2 px-3 rounded-xl cursor-pointer text-[18px]
-      ${item.active ? "bg-green-500/10 text-green-500" : "text:white hover:text-white hover:bg-[#111]"}`}
-    >
-      {item.icon}
-      <span className="flex-1">{item.name}</span>
-      {item.dot && <span className="w-2 h-2 bg-green-500 rounded-full" />}
-    </div>
-  );
-
-  return (
-    <div>
-      <div className="flex items-center text-[18px] gap-2 mb-8">
-        <img src={logo} alt="pravazo" className="w-9 h-9 rounded-full object-cover" />
-        <h1 className="text-2xl text-green-500 font-bold">pravazo</h1>
-      </div>
-
-      <p className="text-[10px] text-gray-600 uppercase tracking-wider mb-2 px-3">
-        
-      </p>
-      <div className="space-y-1">
-        {mainMenu.map((item, i) => (
-          <MenuItem key={i} item={item} />
-        ))}
-      </div>
-
-      
-     
-
-      <div className="bg-[#111] text-[18px] rounded-2xl p-4 mt-8 border border-[#1f1f1f]">
-        <div className="flex justify-between items-center">
-          <div>
-            <p className="text-[18px]">Wallet Balance</p>
-            <h1 className="text-green-500 text-2xl font-bold">₹1,250.00</h1>
-          </div>
-          <div className="bg-[#1b1b1b] p-3 rounded-full">
-            <Wallet className="text-green-500" size={24} />
-          </div>
-        </div>
-        <button className="bg-green-500 hover:bg-green-400 text-black w-full py-2 rounded-xl mt-3 font-bold text-sm">
-          + Add Money
-        </button>
-      </div>
-
-      <div className="bg-[#111] rounded-2xl p-4 mt-4 border border-[#1d1d1d]">
-        <div className="flex items-center gap-3">
-          <div className="bg-green-500/20 p-2 rounded-lg">
-            <Gift className="text-green-500 w-5 h-5" />
-          </div>
-          <div>
-            <h2 className="font-bold text-[18px]">Refer & Earn</h2>
-            <p className="text-[18px]">Invite friends and earn rewards</p>
-          </div>
-        </div>
-        <button className="w-full bg-green-500 hover:bg-green-400 text-black py-2 rounded-xl mt-4 font-bold text-[18px]">
-          Invite Friends
-        </button>
-      </div>
-    </div>
-  );
-}
+ 
 
 
 export default Dashboard;

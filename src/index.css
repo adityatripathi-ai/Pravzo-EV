@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* Global font — Plus Jakarta Sans */
+html,
+body,
+#root,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
+}
+
+html,
+body,
+#root {
+  font-size: 16px;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 /* Scroll chalega par scrollbar dikhega nahi */
 html,
 body,
@@ -11,4 +35,16 @@ html::-webkit-scrollbar,
 body::-webkit-scrollbar,
 .hide-scroll::-webkit-scrollbar {
   display: none;
+}
+
+@keyframes swipe-left {
+  0%,
+  100% {
+    transform: translateX(6px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(-5px);
+    opacity: 1;
+  }
 }
