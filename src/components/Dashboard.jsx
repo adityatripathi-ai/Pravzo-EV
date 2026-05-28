@@ -87,7 +87,7 @@ const Dashboard = () => {
 
       {/* Mobile Sidebar */}
       <div
-        className={`fixed top-0 left-0 h-screen w-[280px] bg-[#0a0a0a] p-5 z-50 transition-transform duration-300 overflow-y-auto hide-scroll
+        className={`fixed top-0 left-0 h-screen w-[280px] bg-[#0a0a0a] p-5 z-50 transition-transform duration-300 overflow-hidden
         ${open ? "translate-x-0" : "-translate-x-full"} md:hidden`}
       >
         <button onClick={() => setOpen(false)} className="mb-4">
@@ -104,12 +104,12 @@ const Dashboard = () => {
       )}
 
       {/* Desktop Sidebar */}
-      <div className="hidden md:block w-[260px] shrink-0 p-5 border-r border-[#1f1f1f] overflow-y-auto hide-scroll max-h-screen sticky top-0">
+      <div className="hidden md:block fixed top-0 left-0 h-screen w-[260px] shrink-0 p-5 border-r border-[#1f1f1f] overflow-hidden bg-[#070707] z-30">
         <Sidebar />
       </div>
 
       {/* Main */}
-      <div className="flex-1 w-full min-w-0 p-3 sm:p-4 md:p-6 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-6">
+      <div className="flex-1 w-full min-w-0 p-3 sm:p-4 md:p-6 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-6 md:ml-[260px]">
 
         {/* Navbar */}
         <div className="flex justify-between items-start sm:items-center mb-4 sm:mb-6 gap-2 sm:gap-3">

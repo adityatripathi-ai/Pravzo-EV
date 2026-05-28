@@ -378,9 +378,12 @@ const Signup= () => {
               <div className="mt-5">
 
                 {/* BUTTON */}
+                <NavLink to="/dashboard">
+
                 <button className="w-full h-[52px] rounded-xl bg-green-500 hover:bg-green-400 transition-all duration-300 text-black font-semibold text-[17px]">
-                  <NavLink to="/dashboard">Verify</NavLink>               
+                  Verify             
                 </button>
+                </NavLink>
 
                 {/* LOGIN */}
                 <p className="text-center  text-[16px] mt-4">

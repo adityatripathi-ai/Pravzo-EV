@@ -112,7 +112,7 @@ const Booking = () => {
     <div className="bg-[#070707] min-h-screen text-white flex flex-col lg:flex-row overflow-x-hidden">
       {/* Mobile Sidebar */}
       <div
-        className={`fixed top-0 left-0 h-screen w-[280px] bg-[#0a0a0a] p-5 z-50 transition-transform duration-300 overflow-y-auto hide-scroll
+        className={`fixed top-0 left-0 h-screen w-[280px] bg-[#0a0a0a] p-5 z-50 transition-transform duration-300 overflow-hidden
         ${sidebarOpen ? "translate-x-0" : "-translate-x-full"} lg:hidden`}
       >
         <button
@@ -135,12 +135,12 @@ const Booking = () => {
       )}
 
       {/* Desktop Sidebar */}
-      <div className="hidden lg:block w-[260px] shrink-0 p-5 border-r border-[#1f1f1f] overflow-y-auto hide-scroll max-h-screen sticky top-0">
+      <div className="hidden lg:block fixed top-0 left-0 h-screen w-[260px] shrink-0 p-5 border-r border-[#1f1f1f] overflow-hidden bg-[#070707] z-30">
         <Sidebar />
       </div>
 
       {/* Center + Right wrapper */}
-      <div className="flex-1 flex flex-col xl:flex-row min-w-0 w-full">
+      <div className="flex-1 flex flex-col xl:flex-row min-w-0 w-full lg:ml-[260px]">
         {/* Main booking content */}
         <div className="flex-1 min-w-0 p-3 sm:p-4 md:p-6 pb-[calc(5rem+env(safe-area-inset-bottom))] xl:pb-6 text-[16px] text-white">
           {/* Header */}
