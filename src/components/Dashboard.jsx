@@ -1,14 +1,14 @@
 import { useState } from "react";
 import heroImg from "../assets/BikeImg2.png";
-import Sidebar from "./Sidebar";
+import AppShell from "./AppShell";
+import Footer from "./Footer";
+import VehicleCardsSection from "./VehicleCardsSection";
 import bikeImg1 from "../assets/bike.jpg";
 import bikeImg2 from "../assets/BikeImg2.png";
-import logo from "../assets/pravzoLogo.jpg";
 import {Home,
   Calendar,
   FileText,
   FileSignature,
-  Bell,
   ShieldAlert,
   Wrench,
   BatteryCharging,
@@ -19,25 +19,42 @@ import {Home,
   Settings,
   Wallet,
   Search,
-  Menu,
-  X,
   MapPin,
   Crosshair,
-  Heart,
-  Gauge,
-  Zap,
-  ChevronDown,
   Gift,
-  ChevronRight,
-  Send,
-  ShieldCheck,
 } from "lucide-react";
 
 const Dashboard = () => {
-  const [open, setOpen] = useState(false);
   const [liked, setLiked] = useState({});
 
   const bikes = [
+    {
+      name: "Pravazo X1",
+      price: "₹350/week",
+      range: "120 km",
+      speed: "70 km/h",
+      badge: "High Range",
+      badgeColor: "text-green-400 bg-green-500/10",
+      image: bikeImg2,
+    },
+    {
+      name: "Pravazo X1",
+      price: "₹350/week",
+      range: "120 km",
+      speed: "70 km/h",
+      badge: "High Range",
+      badgeColor: "text-green-400 bg-green-500/10",
+      image: bikeImg2,
+    },
+    {
+      name: "Pravazo X1",
+      price: "₹350/week",
+      range: "120 km",
+      speed: "70 km/h",
+      badge: "High Range",
+      badgeColor: "text-green-400 bg-green-500/10",
+      image: bikeImg2,
+    },
     {
       name: "Pravazo X1",
       price: "₹350/week",
@@ -83,77 +100,9 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="bg-[#070707] min-h-screen text-white flex flex-col md:flex-row overflow-x-hidden">
-
-      {/* Mobile Sidebar */}
-      <div
-        className={`fixed top-0 left-0 h-screen w-[280px] bg-[#0a0a0a] p-5 z-50 transition-transform duration-300 overflow-hidden
-        ${open ? "translate-x-0" : "-translate-x-full"} md:hidden`}
-      >
-        <button onClick={() => setOpen(false)} className="mb-4">
-          <X />
-        </button>
-        <Sidebar onClose={() => setOpen(false)} />
-      </div>
-
-      {open && (
-        <div
-          className="fixed inset-0 bg-black/60 z-40 md:hidden"
-          onClick={() => setOpen(false)}
-        />
-      )}
-
-      {/* Desktop Sidebar */}
-      <div className="hidden md:block fixed top-0 left-0 h-screen w-[260px] shrink-0 p-5 border-r border-[#1f1f1f] overflow-hidden bg-[#070707] z-30">
-        <Sidebar />
-      </div>
-
-      {/* Main */}
-      <div className="flex-1 w-full min-w-0 p-3 sm:p-4 md:p-6 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-6 md:ml-[260px]">
-
-        {/* Navbar */}
-        <div className="flex justify-between items-start sm:items-center mb-4 sm:mb-6 gap-2 sm:gap-3">
-          <div className="flex gap-2 sm:gap-3 items-center min-w-0 flex-1">
-            <button
-              onClick={() => setOpen(true)}
-              className="md:hidden shrink-0 p-1.5 -ml-1 rounded-lg hover:bg-[#111]"
-              aria-label="Open menu"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-            <div className="min-w-0">
-              <h2 className="font-bold text-[16px] text-white leading-snug">
-                Hello, Rider! 👋
-              </h2>
-              <p className="text-[16px] text-white line-clamp-2 sm:line-clamp-1">
-                Ready to ride and earn today?
-              </p>
-            </div>
-          </div>
-
-          <div className="flex gap-2 sm:gap-3 md:gap-4 items-center shrink-0">
-            <button
-              className="relative p-2 rounded-full bg-[#111] hover:bg-[#1a1a1a]"
-              aria-label="Notifications"
-            >
-              <Bell className="text-green-500 w-4 h-4 sm:w-5 sm:h-5" />
-              <span className="absolute top-1 right-1 w-2 h-2 bg-green-500 rounded-full" />
-            </button>
-            <button className="flex items-center gap-1.5 sm:gap-2 bg-[#111] px-2 sm:px-3 py-1.5 sm:py-2 rounded-full text-[16px] text-white">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-green-500/20 flex items-center justify-center shrink-0">
-                <User className="w-4 h-4 text-green-500" />
-              </div>
-              <span className="hidden xs:inline sm:inline font-medium text-[16px] text-white">
-                Rider
-              </span>
-              <span className="hidden lg:inline text-green-500 text-[16px]">
-                View Profile
-              </span>
-              <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white hidden sm:block" />
-            </button>
-          </div>
-        </div>
-
+    <div className="bg-[#070707] min-h-screen text-white overflow-x-hidden">
+      <AppShell sidebarFrom="md">
+      <div className="p-3 sm:p-4 md:p-6 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-6 min-w-0">
         {/* Hero — */}
         <div className="rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col lg:flex-row bg-black lg:min-h-[400px]">
           {/* Image — mobile  */}
@@ -209,169 +158,21 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Vehicle Cards */}
-        <div className="flex justify-between items-center mt-6 sm:mt-8 mb-3 sm:mb-4 gap-2">
-          <h2 className="font-bold text-[16px] text-white leading-tight pr-2">
-            Available Vehicles Near You
-          </h2>
-          <button className="text-green-500  flex items-center  gap-1 shrink-0 whitespace-nowrap">
-            View all <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-          </button>
-        </div>
+        <VehicleCardsSection
+          bikes={bikes}
+          liked={liked}
+          onToggleLike={toggleLike}
+        />
+        <VehicleCardsSection
+          bikes={bikes}
+          liked={liked}
+          onToggleLike={toggleLike}
+        />
+        
 
-        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 text-[16px] xl:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
-          {bikes.map((bike, index) => (
-            <div
-              key={index}
-              className="bg-[#0f0f0f] text-[16px] rounded-xl sm:rounded-2xl p-3.5 sm:p-4 border border-[#1f1f1f] hover:border-green-500/30 transition-colors"
-            >
-              <div className="flex justify-between items-start text-[16px] mb-3">
-                <span
-                  className={`text-[16px] font-medium px-2 py-1 rounded-lg ${bike.badgeColor}`}
-                >
-                  {bike.badge}
-                </span>
-                <button
-                  onClick={() => toggleLike(index)}
-                  className="p-1.5 rounded-full hover:bg-[#1a1a1a]"
-                >
-                  <Heart
-                    className={`w-4 h-4 ${
-                      liked[index]
-                        ? "fill-green-500 text-green-500"
-                        : " text-white"
-                    }`}
-                  />
-                </button>
-              </div>
-
-              <img
-                src={bike.image}
-                alt={bike.name}
-                className={`h-[120px] min-[480px]:h-[130px] sm:h-[150px] text-[16px] rounded-lg sm:rounded-xl w-full object-cover ${bike.imagePosition ?? "object-center"}`}
-              />
-
-              <h3 className="mt-4 text-[16px] font-bold">{bike.name}</h3>
-
-              <div className="flex gap-4 mt-2 text-[16px]">
-                <span className="flex items-center gap-1">
-                  <Gauge className="w-3.5 h-3.5 text-[16px] text-green-500" />
-                  {bike.range}
-                </span>
-                <span className="flex text-[16px] items-center gap-1">
-                  <Zap className="w-3.5 h-3.5 text-green-500" />
-                  {bike.speed}
-                </span>
-              </div>
-
-              <div className="flex justify-between items-center text-[16px] mt-4">
-                <h3 className="font-bold text-green-500">{bike.price}</h3>
-                <span className=" text-green-400 bg-green-500/10 px-2 py-1 rounded-full">
-                  Available
-                </span>
-              </div>
-
-              <button className="w-full bg-green-500 hover:bg-green-400 text-[16px] rounded-xl py-2.5 mt-4 text-black font-bold transition-colors">
-                Book Now
-              </button>
-            </div>
-          ))}
-        </div>
-
-        {/* Footer */}
-        <div className="bg-[#0B0F14] text-white rounded-2xl sm:rounded-3xl border text-[16px] border-gray-800 p-4 sm:p-6 md:p-8 mt-6 sm:mt-10">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8 lg:gap-10">
-            <div>
-              <div className="flex items-center gap-2">
-                <img src={logo} alt="pravazo" className="w-10 h-10 rounded-full object-cover" />
-                <h1 className="text-2xl text-[16px] font-bold">pravazo</h1>
-              </div>
-              <p className=" mt-4 text-[16px] leading-7">
-                India&apos;s trusted platform for electric scooter rentals. Move
-                smarter, save more and build a sustainable future.
-              </p>
-              <div className="flex gap-3 mt-6">
-                {["ri-instagram-line", "ri-facebook-fill", "ri-twitter-x-line", "ri-youtube-fill"].map(
-                  (icon) => (
-                    <div
-                      key={icon}
-                      className="w-10 h-10 text-[16px] rounded-xl bg-[#141A22] flex justify-center items-center cursor-pointer hover:bg-green-500 duration-300"
-                    >
-                      <i className={icon}></i>
-                    </div>
-                  )
-                )}
-              </div>
-            </div>
-
-            <div className="lg:border-l text-[16px] border-gray-800 lg:pl-8">
-              <h2 className="font-semibold text-[16px] text-white mb-4">Company</h2>
-              <ul className="space-y-2.5 text-[16px]">
-                {["About Us", "Careers", "Blog", "Press", "Contact Us"].map((item) => (
-                  <li key={item} className="hover:text-white cursor-pointer">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="lg:border-l border-gray-800 lg:pl-8">
-              <h2 className="font-semibold text-[16px] text-white mb-4">Rider</h2>
-              <ul className="space-y-2.5  text-[16px]">
-                {[
-                  "How it Works",
-                  "Safety Tips",
-                  "Earning Guide",
-                  "Subscription Plans",
-                  "Refer & Earn",
-                ].map((item) => (
-                  <li key={item}className="hover:text-white cursor-pointer">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="lg:border-l text-[16px] border-gray-800 lg:pl-8">
-              <h2 className="font-semibold text-[16px] text-white mb-4">Support</h2>
-              <ul className="space-y-2.5 text-[16px]">
-                {[
-                  "Help Center",
-                  "Support Tickets",
-                  "Privacy Policy",
-                  "Terms of Service",
-                  "Refund Policy",
-                ].map((item) => (
-                  <li key={item} className="hover:text-white cursor-pointer">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="lg:border-l border-gray-800 lg:pl-8 sm:col-span-2 lg:col-span-1">
-              <h2 className="font-semibold text-[16px] text-white mb-4">Stay Updated</h2>
-              <p className="text-[16px] mb-4">
-                Subscribe to get the latest updates, offers and news.
-              </p>
-              <div className="flex bg-[#141A22] rounded-xl text-[16px] overflow-hidden border border-gray-700">
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="bg-transparent text-[16px] text-white placeholder:text-white w-full px-4 py-3 outline-none min-w-0"
-                />
-                <button className="bg-green-500 hover:bg-green-400 px-4 shrink-0">
-                  <Send className="w-4 h-4 text-black" />
-                </button>
-              </div>
-              <p className="text-[16px] mt-3 flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-green-500 shrink-0" />
-                We respect your privacy
-              </p>
-            </div>
-          </div>
-        </div>
+        <Footer />
       </div>
+      </AppShell>
 
       {/* Mobile Bottom Nav */}
       <nav

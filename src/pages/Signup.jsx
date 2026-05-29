@@ -378,7 +378,7 @@ const Signup= () => {
               <div className="mt-5">
 
                 {/* BUTTON */}
-                <NavLink to="/dashboard">
+                <NavLink to="/selectRole">
 
                 <button className="w-full h-[52px] rounded-xl bg-green-500 hover:bg-green-400 transition-all duration-300 text-black font-semibold text-[17px]">
                   Verify             

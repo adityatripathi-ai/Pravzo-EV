@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AppLayout from "./AppLayout";
+import Footer from "./Footer";
 import NeedHelp from "./NeedHelp";
 import bikeImg2 from "../assets/BikeImg2.png";
 import {
@@ -329,23 +330,6 @@ export default function RentalAgreement() {
         </div>
       </div>
 
-      <div className="bg-[#0f0f0f] border border-[#1f1f1f] rounded-2xl sm:rounded-3xl overflow-hidden mb-6 text-[16px] text-white">
-        <div className="p-4 sm:p-6 border-b border-[#1f1f1f]">
-          <h2 className="font-bold text-[16px] text-white">
-            Agreement PDF
-          </h2>
-          <p className="mt-1 text-[16px] text-white">
-            Scroll to review the full signed agreement.
-          </p>
-        </div>
-        <div className="h-[70vh] max-h-[700px] min-h-[420px] bg-black">
-          <iframe
-            title="Rental Agreement PDF"
-            src={agreementPdfUrl}
-            className="w-full h-full"
-          />
-        </div>
-      </div>
 
       <div className="bg-[#0f0f0f] border border-[#1f1f1f] rounded-2xl sm:rounded-3xl overflow-hidden text-[16px] text-white">
         <div className="flex gap-0 border-b border-[#1f1f1f] overflow-x-auto hide-scroll">
@@ -426,6 +410,7 @@ export default function RentalAgreement() {
           </div>
         </div>
       </div>
+     
     </AppLayout>
   );
 }

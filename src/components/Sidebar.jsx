@@ -1,5 +1,4 @@
 import { NavLink } from "react-router-dom";
-import logo from "../assets/pravzoLogo.jpg";
 import {
   Home,
   Calendar,
@@ -46,15 +45,6 @@ const Sidebar = ({ onClose }) => {
 
   return (
     <div>
-      <div className="flex items-center gap-2 mb-8">
-        <img
-          src={logo}
-          alt="logo"
-          className="w-9 h-9 rounded-full object-cover"
-        />
-        <h1 className="text-[16px] font-bold text-green-500">pravazo</h1>
-      </div>
-
       <nav aria-label="Main menu">
         <ul className="space-y-1">
           {menuItems.map((item) => {

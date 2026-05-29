@@ -3,11 +3,12 @@ import Dashboard from "./components/Dashboard";
 import Booking from "./components/Booking";
 import VehicleDocuments from "./components/VehicleDocuments";
 import RentalAgreement from "./components/RentalAgreement";
-import Login from "./components/Login";
-import Signup from "./components/Signup";
-import OTPVerification from "./components/OTPVerification";
-import SetNewPassword from "./components/SetNewPassword";
-import ForgetPassword from "./components/ForgetPassword";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import OTPVerification from "./pages/OTPVerification";
+import SetNewPassword from "./pages/SetNewPassword";
+import ForgetPassword from "./pages/ForgetPassword";
+import SelectRole from "./pages/SelectRole";
  
 
 
@@ -18,6 +19,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Signup />} />
         <Route path="/booking" element={<Booking />} />
+        <Route path="/selectRole" element={<SelectRole/>} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/forgetPassword" element={<ForgetPassword/>} />
         <Route path="/setNewPassword" element={<SetNewPassword/>} />
