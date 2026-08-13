@@ -1,0 +1,215 @@
+import Table from "../components/Table";
+
+// ─── Branch Data (image se extract kiya gaya) ─────────────────────────────────
+const branches = [
+  {
+    id: "BR001",
+    name: "Lucknow Main Branch",
+    city: "Lucknow",
+    region: "Uttar Pradesh",
+    manager: "Amit Verma",
+    phone: "+91 98765 43210",
+    status: "Active",
+    kyc: "Verified",
+    revenue: "₹ 12,45,300",
+    revenueGrowth: "+12.5%",
+    bookings: 2345,
+    bookingsGrowth: "+8.6%",
+    joined: "BR001",
+    time: "",
+    avatar: "LM",
+    avatarBg: "bg-indigo-600",
+    email: "lucknow@pravzo.in",
+  },
+  {
+    id: "BR002",
+    name: "Delhi Central Branch",
+    city: "Delhi",
+    region: "Delhi NCR",
+    manager: "Rahul Kumar",
+    phone: "+91 98765 43211",
+    status: "Active",
+    kyc: "Verified",
+    revenue: "₹ 9,85,750",
+    revenueGrowth: "+11.3%",
+    bookings: 1876,
+    bookingsGrowth: "+7.2%",
+    joined: "BR002",
+    time: "",
+    avatar: "DC",
+    avatarBg: "bg-blue-600",
+    email: "delhi@pravzo.in",
+  },
+  {
+    id: "BR003",
+    name: "Noida Sector 62",
+    city: "Noida",
+    region: "Delhi NCR",
+    manager: "Priya Sharma",
+    phone: "+91 98765 43212",
+    status: "Active",
+    kyc: "Verified",
+    revenue: "₹ 6,75,420",
+    revenueGrowth: "+10.6%",
+    bookings: 1245,
+    bookingsGrowth: "+6.8%",
+    joined: "BR003",
+    time: "",
+    avatar: "NS",
+    avatarBg: "bg-teal-600",
+    email: "noida@pravzo.in",
+  },
+  {
+    id: "BR004",
+    name: "Kanpur Branch",
+    city: "Kanpur",
+    region: "Uttar Pradesh",
+    manager: "Vikram Singh",
+    phone: "+91 98765 43213",
+    status: "Active",
+    kyc: "Verified",
+    revenue: "₹ 4,85,600",
+    revenueGrowth: "+9.1%",
+    bookings: 945,
+    bookingsGrowth: "+5.7%",
+    joined: "BR004",
+    time: "",
+    avatar: "KB",
+    avatarBg: "bg-green-600",
+    email: "kanpur@pravzo.in",
+  },
+  {
+    id: "BR005",
+    name: "Varanasi Branch",
+    city: "Varanasi",
+    region: "Uttar Pradesh",
+    manager: "Neha Gupta",
+    phone: "+91 98765 43214",
+    status: "Active",
+    kyc: "Verified",
+    revenue: "₹ 3,45,230",
+    revenueGrowth: "+8.4%",
+    bookings: 678,
+    bookingsGrowth: "+4.9%",
+    joined: "BR005",
+    time: "",
+    avatar: "VB",
+    avatarBg: "bg-orange-500",
+    email: "varanasi@pravzo.in",
+  },
+  {
+    id: "BR006",
+    name: "Gurgaon Branch",
+    city: "Gurgaon",
+    region: "Haryana",
+    manager: "Sandeep Yadav",
+    phone: "+91 98765 43215",
+    status: "Inactive",
+    kyc: "Pending",
+    revenue: "₹ 2,15,400",
+    revenueGrowth: "-3.2%",
+    bookings: 354,
+    bookingsGrowth: "-2.1%",
+    joined: "BR006",
+    time: "",
+    avatar: "GB",
+    avatarBg: "bg-red-500",
+    email: "gurgaon@pravzo.in",
+  },
+  {
+    id: "BR007",
+    name: "Jaipur Branch",
+    city: "Jaipur",
+    region: "Rajasthan",
+    manager: "Mohit Agarwal",
+    phone: "+91 98765 43216",
+    status: "Active",
+    kyc: "Verified",
+    revenue: "₹ 3,25,800",
+    revenueGrowth: "+7.8%",
+    bookings: 612,
+    bookingsGrowth: "+4.2%",
+    joined: "BR007",
+    time: "",
+    avatar: "JB",
+    avatarBg: "bg-yellow-600",
+    email: "jaipur@pravzo.in",
+  },
+  {
+    id: "BR008",
+    name: "Patna Branch",
+    city: "Patna",
+    region: "Bihar",
+    manager: "Pooja Kumari",
+    phone: "+91 98765 43217",
+    status: "Active",
+    kyc: "Verified",
+    revenue: "₹ 2,45,600",
+    revenueGrowth: "+6.5%",
+    bookings: 489,
+    bookingsGrowth: "+3.7%",
+    joined: "BR008",
+    time: "",
+    avatar: "PB",
+    avatarBg: "bg-purple-600",
+    email: "patna@pravzo.in",
+  },
+];
+
+// ─── Column config ────────────────────────────────────────────────────────────
+const columns = [
+  { key: "name",     label: "Branch",                type: "branch" },
+  { key: "city",     label: "City",                  type: "text" },
+  { key: "region",   label: "Region",                type: "text" },
+  { key: "manager",  label: "Branch Manager",        type: "manager" },
+  { key: "status",   label: "Status",                type: "status" },
+  { key: "revenue",  label: "Revenue (This Month)",  type: "revenue" },
+  { key: "bookings", label: "Bookings",              type: "bookings" },
+  { key: "action",   label: "Action",                type: "actions" },
+];
+
+// ─── Filter config ────────────────────────────────────────────────────────────
+const filters = [
+  {
+    key: "status",
+    label: "Status",
+    options: ["All Status", "Active", "Inactive", "Upcoming"],
+  },
+  {
+    key: "city",
+    label: "City",
+    options: [
+      "All Cities",
+      "Lucknow", "Delhi", "Noida", "Kanpur",
+      "Varanasi", "Gurgaon", "Jaipur", "Patna",
+    ],
+  },
+  {
+    key: "region",
+    label: "Region",
+    options: [
+      "All Regions",
+      "Uttar Pradesh", "Delhi NCR", "Haryana", "Rajasthan", "Bihar",
+    ],
+  },
+];
+
+// ─── Component ────────────────────────────────────────────────────────────────
+export default function BranchTable() {
+  return (
+    <Table
+      data={branches}
+      columns={columns}
+      filters={filters}
+      searchKeys={["name", "city", "region", "manager"]}
+      totalCount={24}
+      // Branch-specific cell types pass karo
+      cellTypes={{
+        branch: "branchCell",
+        manager: "managerCell",
+        revenue: "revenueCell",
+        bookings: "bookingsCell",
+      }}
+    />
+  );
+}
